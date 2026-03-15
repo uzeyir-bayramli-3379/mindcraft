@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LinkHive
+
+Community Intelligence & ROI Visibility Platform.
+
+LinkHive connects fragmented community engagement signals into clean, leadership-ready visibility around revenue influence, retention, participation, and risk.
 
 ## Getting Started
 
-First, run the development server:
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Set up environment variables
+
+Copy the example file and fill in your values:
+
+```bash
+cp .env.example .env.local
+```
+
+| Variable | Description | Required |
+|---|---|---|
+| `GEMINI_API_KEY` | Your Google Gemini API key (server-side only) | Yes (for chat) |
+| `NEXT_PUBLIC_LOGIN_URL` | External dashboard/login URL for Login buttons | Yes |
+
+### 3. Run locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Deploy to Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Push your repo to GitHub
+2. Import it in [Vercel](https://vercel.com/new)
+3. Add `GEMINI_API_KEY` and `NEXT_PUBLIC_LOGIN_URL` in Vercel → Settings → Environment Variables
+4. Deploy
 
-## Learn More
+## Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
+- **Next.js 15** with App Router
+- **TypeScript**
+- **Tailwind CSS v4**
+- **@google/genai** (Gemini 2.5 Flash Lite)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Architecture
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `/` — Landing page (static, no auth)
+- `/api/chat` — Secure Gemini route handler (server-side API key)
+- No database, no auth backend, no CMS
 
-## Deploy on Vercel
+## Notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- All metrics shown on the landing page are **sample demo values**
+- Public data context is sourced from [opendata.az](https://opendata.az/en) for benchmarking inspiration only
+- The Q&A assistant is a product explainer, not a live analytics engine
